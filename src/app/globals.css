@@ -79,8 +79,6 @@
   .t6 { animation-delay: 1.8s; }
 
   .sway { transform-origin: 50% 100%; transform-box: fill-box; animation: sway 4s ease-in-out infinite; }
-  .marq-l { animation: marqL 22s linear infinite; }
-  .marq-r { animation: marqR 26s linear infinite; }
   .drop { animation: drop 2.6s cubic-bezier(.5,0,.5,1) infinite; }
   .scan { animation: scan 2.4s ease-in-out infinite alternate; }
   .draw { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 3s ease-in-out infinite; }
@@ -128,8 +126,6 @@
 @keyframes chipIn { from { opacity: 0; transform: translateX(60px) scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-@keyframes marqL { to { transform: translateX(-50%); } }
-@keyframes marqR { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 @keyframes drop { 0% { transform: translateY(-40px); opacity: 0; } 25% { opacity: 1; } 60%, 100% { transform: translateY(0); opacity: 1; } }
 @keyframes scan { from { transform: translateY(-26px); } to { transform: translateY(26px); } }
 @keyframes draw { 0% { stroke-dashoffset: 260; } 55%, 100% { stroke-dashoffset: 0; } }
@@ -146,7 +142,86 @@
 @keyframes away { to { opacity: 0; transform: translateY(-100px) scale(.92); } }
 @keyframes hsmove { to { transform: translateX(calc(-100% + 100vw)); } }
 
+/* ---------- Unlock scene (src/components/landing/unlock-scene.tsx) ----------
+   One timeline, started by adding .us-play when the section scrolls into view:
+   0–4.5s   zoom to the lock, hand taps the fob, door unlocks
+   4.4–8s   door opens, landlord waves, both get star ratings
+   8.9s on  flash through the doorway into the room: phone rises, feature cards hang */
+@layer components {
+  .us-stage { height: clamp(440px, 46.7vw, 600px); }
+  .us-flash { position: absolute; inset: 0; background: var(--color-lime); opacity: 0; pointer-events: none; }
+
+  .us-light, .us-spill, .us-ripple, .us-bubble, .us-landlord, .us-stars, .us-caption,
+  .us-room, .us-phone, .us-row, .us-frame { opacity: 0; }
+  .us-ripple, .us-bubble, .us-stars, .us-row, .us-frame, .us-shackle { transform-box: fill-box; }
+  .us-ripple { transform-origin: center; }
+  .us-bubble, .us-row { transform-origin: left center; }
+  .us-stars { transform-origin: center bottom; }
+  .us-frame { transform-origin: 50% 0; }
+  .us-camera { transform-origin: 0 0; }
+  .us-door { transform-origin: 500px 290px; }
+  .us-wave { transform-origin: 640px 262px; }
+  .us-room { transform-origin: 600px 300px; }
+
+  .us-play .us-camera { animation: usCam 9.6s cubic-bezier(.65,0,.35,1) both; }
+  .us-play .us-hand { animation: usHand 4s cubic-bezier(.45,0,.25,1) .6s both; }
+  .us-play .us-led { animation: usLed .25s linear 3.2s both; }
+  .us-play .us-ripple { animation: usRipple 1s ease-out 3.2s 2; }
+  .us-play .us-r2 { animation-delay: 3.45s; }
+  .us-play .us-bubble { animation: usBubble 1.4s cubic-bezier(.16,1,.3,1) 3.3s both; }
+  .us-play .us-shackle { animation: usShackle .35s cubic-bezier(.16,1,.3,1) 3.35s both; }
+  .us-play .us-door { animation: usDoor 1.3s cubic-bezier(.65,0,.35,1) 4.4s both; }
+  .us-play .us-light { animation: usFadeIn .9s ease-out 4.5s both; }
+  .us-play .us-spill { animation: usSpill 1.2s ease-out 4.7s both; }
+  .us-play .us-landlord { animation: usStepIn .7s cubic-bezier(.16,1,.3,1) 5.6s both; }
+  .us-play .us-wave { animation: usWave .5s ease-in-out 6.2s 4 alternate; }
+  .us-play .us-s1 { animation: usPop .6s cubic-bezier(.34,1.56,.64,1) 6.6s both; }
+  .us-play .us-s2 { animation: usPop .6s cubic-bezier(.34,1.56,.64,1) 6.95s both; }
+  .us-play .us-caption { animation: usFadeIn .8s ease-out 7.3s both; }
+  .us-play .us-flash { animation: usFlash 1.6s ease-in-out 8.9s both; }
+  .us-play .us-room { animation: usRoomIn 1.4s cubic-bezier(.16,1,.3,1) 9.5s both; }
+  .us-play .us-phone { animation: usRise 1s cubic-bezier(.16,1,.3,1) 10.1s both; }
+  .us-play .us-f1 { animation: usHang .9s cubic-bezier(.34,1.56,.64,1) 10.6s both; }
+  .us-play .us-f2 { animation: usHang .9s cubic-bezier(.34,1.56,.64,1) 10.9s both; }
+  .us-play .us-f3 { animation: usHang .9s cubic-bezier(.34,1.56,.64,1) 11.2s both; }
+  .us-play .us-f4 { animation: usHang .9s cubic-bezier(.34,1.56,.64,1) 11.5s both; }
+  .us-play .us-w1 { animation: usPop .5s cubic-bezier(.34,1.56,.64,1) 11s both; }
+  .us-play .us-w2 { animation: usPop .5s cubic-bezier(.34,1.56,.64,1) 11.3s both; }
+  .us-play .us-w3 { animation: usPop .5s cubic-bezier(.34,1.56,.64,1) 11.6s both; }
+  .us-play .us-w4 { animation: usPop .5s cubic-bezier(.34,1.56,.64,1) 11.9s both; }
+}
+
+@keyframes usCam {
+  0%       { transform: translate(0px, 0px) scale(1); }
+  22%, 45% { transform: translate(-734.8px, -283.8px) scale(2.1); }
+  59%, 85% { transform: translate(0px, 0px) scale(1); }
+  100%     { transform: translate(-2100px, -1050px) scale(4.5); }
+}
+@keyframes usHand {
+  0%   { transform: translate(1800px, 820px) rotate(-16deg); }
+  56%  { transform: translate(676px, 266px) rotate(-6deg); }
+  65%, 75% { transform: translate(668px, 262px) rotate(-5deg); }
+  100% { transform: translate(800px, 486px) rotate(-18deg); }
+}
+@keyframes usLed { from { fill: #ff6b4a; } to { fill: #d4ff3f; } }
+@keyframes usRipple { from { opacity: .9; transform: scale(.4); } to { opacity: 0; transform: scale(3.2); } }
+@keyframes usBubble { 0% { opacity: 0; transform: scale(.4); } 25%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes usShackle { to { transform: translateY(-4px); } }
+@keyframes usDoor { to { transform: scaleX(.14); filter: brightness(.6); } }
+@keyframes usFadeIn { to { opacity: 1; } }
+@keyframes usSpill { to { opacity: .28; } }
+@keyframes usStepIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes usWave { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+@keyframes usPop { from { opacity: 0; transform: scale(.3) translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes usFlash { 0% { opacity: 0; } 35%, 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes usRoomIn { 0% { opacity: 0; transform: scale(1.18); } 1% { opacity: 1; transform: scale(1.18); } 100% { opacity: 1; transform: none; } }
+@keyframes usRise { 0% { opacity: 0; transform: translateY(420px); } 1% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes usHang { from { opacity: 0; transform: translateY(-30px) rotate(-10deg); } to { opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  /* Skip straight to the finished room for the unlock scene. */
+  .us-room, .us-phone, .us-row, .us-frame { opacity: 1 !important; }
+  .us-flash { display: none; }
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .hs-wrap { height: auto !important; }
