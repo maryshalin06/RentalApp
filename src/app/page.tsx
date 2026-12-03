@@ -1,6 +1,6 @@
 import { SiteHeader } from "@/components/landing/site-header";
 import { Hero } from "@/components/landing/hero";
-import { Marquee } from "@/components/landing/marquee";
+import { UnlockScene } from "@/components/landing/unlock-scene";
 import { ZeroFees } from "@/components/landing/zero-fees";
 import { Pillars } from "@/components/landing/pillars";
 import { Journey } from "@/components/landing/journey";
@@ -15,7 +15,7 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Hero />
-        <Marquee />
+        <UnlockScene />
         <ZeroFees />
         <Pillars />
         <Journey />
